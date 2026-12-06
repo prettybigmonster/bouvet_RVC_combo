@@ -1,121 +1,38 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
-    />
-
-    <!-- Apple Web App Meta Tags for Full-Screen Home Screen Mode -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta
-      name="apple-mobile-web-app-status-bar-style"
-      content="black-translucent"
-    />
-    <meta name="apple-mobile-web-app-title" content="Combo Picker" />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: light)"
-      content="#F2F2F7"
-    />
-    <meta
-      name="theme-color"
-      media="(prefers-color-scheme: dark)"
-      content="#000000"
-    />
-
+<!-- ... existing code ... -->
     <title>Combination Picker</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <script>
-      tailwind.config = {
-        darkMode: "media",
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: [
-                "Inter",
-                "-apple-system",
-                "BlinkMacSystemFont",
-                "sans-serif",
-              ],
-              mono: [
-                "JetBrains Mono",
-                "ui-monospace",
-                "SFMono-Regular",
-                "monospace",
-              ],
-            },
-            colors: {
-              ios: {
-                bgLight: "#F2F2F7",
-                cardLight: "#FFFFFF",
-                bgDark: "#000000",
-                cardDark: "#1C1C1E",
-                blue: "#007AFF",
-                blueDark: "#0A84FF",
-                green: "#34C759",
-                greenDark: "#30D158",
-              },
-            },
-          },
-        },
-      };
-    </script>
-
-    <style>
-      /* Custom Spring & Touch Animations */
-      body {
-        -webkit-tap-highlight-color: transparent;
-        -webkit-touch-callout: none;
-        user-select: none;
-        padding-top: env(safe-area-inset-top);
-        padding-bottom: env(safe-area-inset-bottom);
-        padding-left: env(safe-area-inset-left);
-        padding-right: env(safe-area-inset-right);
-      }
-
-      @keyframes popIn {
-        0% {
-          opacity: 0.4;
-          transform: scale(0.92);
-        }
-        60% {
-          opacity: 1;
-          transform: scale(1.03);
-        }
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      .animate-pop {
-        animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-
-      /* Smooth iOS Toggle Switch */
-      .ios-switch input:checked + .ios-slider {
-        background-color: #34c759;
-      }
-      @media (prefers-color-scheme: dark) {
-        .ios-switch input:checked + .ios-slider {
-          background-color: #30d158;
-        }
-      }
+<!-- ... existing code ... -->
       .ios-switch input:checked + .ios-slider .ios-knob {
         transform: translateX(20px);
+      }
+
+      /* Custom iOS Range Slider */
+      input[type="range"].ios-range {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+      }
+      input[type="range"].ios-range::-webkit-slider-runnable-track {
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(142, 142, 147, 0.25);
+      }
+      input[type="range"].ios-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 22px;
+        width: 22px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.15);
+        margin-top: -8px;
+        transition: transform 0.1s ease;
+      }
+      input[type="range"].ios-range:active::-webkit-slider-thumb {
+        transform: scale(1.12);
       }
     </style>
   </head>
@@ -123,32 +40,7 @@
     class="bg-ios-bgLight dark:bg-ios-bgDark text-zinc-900 dark:text-zinc-50 min-h-[100dvh] flex flex-col justify-between items-center transition-colors duration-200"
   >
     <!-- Toast Notification Banner -->
-    <div
-      id="toast"
-      role="status"
-      aria-live="polite"
-      class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2"
-    >
-      <div
-        class="bg-zinc-900/90 dark:bg-zinc-100/95 text-white dark:text-zinc-900 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium shadow-lg flex items-center gap-2"
-      >
-        <svg
-          class="w-4 h-4 text-emerald-400 dark:text-emerald-600"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M5 13l4 4L19 7"
-          ></path>
-        </svg>
-        <span id="toastText">Copied to clipboard</span>
-      </div>
-    </div>
-
+<!-- ... existing code ... -->
     <!-- Top Header -->
     <header
       class="w-full max-w-2xl px-6 pt-6 pb-2 flex items-center justify-between"
@@ -160,7 +52,7 @@
           Combination Picker
         </h1>
         <p class="text-xs text-zinc-500 dark:text-zinc-400">
-          90 Ordered Combinations (af–cf • 1–10 • ab–cb)
+          90 Ordered Combinations (a–c • 1–10 • a–c)
         </p>
       </div>
       <button
@@ -185,20 +77,20 @@
 
     <!-- Main Content Area -->
     <main
-      class="w-full max-w-2xl px-5 py-4 flex-1 flex flex-col justify-center items-center gap-6"
+      class="w-full max-w-2xl px-5 py-4 flex-1 flex flex-col justify-center items-center gap-5"
     >
       <!-- Primary Display Card -->
       <section
-        class="w-full bg-ios-cardLight dark:bg-ios-cardDark rounded-3xl p-8 sm:p-12 shadow-sm border border-zinc-200/70 dark:border-zinc-800/90 flex flex-col items-center justify-center text-center relative overflow-hidden"
+        class="w-full bg-ios-cardLight dark:bg-ios-cardDark rounded-3xl p-7 sm:p-10 shadow-sm border border-zinc-200/70 dark:border-zinc-800/90 flex flex-col items-center justify-center text-center relative overflow-hidden"
       >
         <span
-          class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500 mb-3"
+          class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500 mb-2"
         >
           Selected Combination
         </span>
 
         <!-- Big Monospace Result -->
-        <div id="displayWrapper" class="my-2">
+        <div id="displayWrapper" class="my-1.5">
           <div
             id="currentCombo"
             class="font-mono font-extrabold text-5xl sm:text-7xl tracking-tight text-zinc-900 dark:text-white select-all"
@@ -210,12 +102,12 @@
         <!-- Positional Breakdown Pill -->
         <div
           id="breakdownBadges"
-          class="mt-4 flex items-center gap-2 opacity-0 transition-opacity duration-200"
+          class="mt-3 flex items-center gap-2 opacity-0 transition-opacity duration-200"
         >
           <span
             id="badgeFirst"
             class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-blue-500/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-400"
-            >af</span
+            >a</span
           >
           <span class="text-zinc-300 dark:text-zinc-700">•</span>
           <span
@@ -227,14 +119,29 @@
           <span
             id="badgeLast"
             class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-amber-500/10 text-amber-600 dark:bg-amber-400/15 dark:text-amber-400"
-            >ab</span
+            >a</span
           >
+        </div>
+
+        <!-- Live Bar & Beat Progress Indicator (Active during Metronome) -->
+        <div
+          id="liveMeasureBanner"
+          class="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80 w-full max-w-sm flex flex-col items-center gap-2 hidden"
+        >
+          <div class="flex items-center justify-between w-full px-2 text-xs font-semibold">
+            <span id="liveBarLabel" class="font-mono text-ios-blue dark:text-ios-blueDark">Bar 1 of 4</span>
+            <span id="liveNextHint" class="text-zinc-400 dark:text-zinc-500">Auto-next on Bar 5</span>
+          </div>
+          <!-- Bar Progress Dots -->
+          <div id="barDotsContainer" class="flex items-center justify-center gap-1.5 flex-wrap">
+            <!-- Bar pills dynamically injected -->
+          </div>
         </div>
 
         <!-- Deck Counter Status -->
         <div
           id="deckStatusContainer"
-          class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 w-full max-w-xs flex items-center justify-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 hidden"
+          class="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80 w-full max-w-xs flex items-center justify-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 hidden"
         >
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <span id="deckCounterText">90 of 90 remaining</span>
@@ -272,9 +179,212 @@
             class="px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 font-mono text-[10px]"
             >Space</kbd
           >
-          on iPad Magic Keyboard to pick
+          to pick •
+          <kbd
+            class="px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 font-mono text-[10px]"
+            >M</kbd
+          >
+          to start/stop metronome
         </span>
       </div>
+
+      <!-- Metronome & Bars/Measures Card -->
+      <section
+        class="w-full max-w-md bg-ios-cardLight dark:bg-ios-cardDark rounded-2xl p-5 shadow-sm border border-zinc-200/70 dark:border-zinc-800/90 flex flex-col gap-4"
+      >
+        <!-- Header Row: Title, Visual Beat LEDs, Start/Stop Button -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex flex-col">
+            <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">
+              Metronome &amp; Bars
+            </span>
+            <!-- Beat LEDs -->
+            <div id="beatDotsContainer" class="flex items-center gap-2 mt-1.5" aria-label="Beat indicators">
+              <!-- Beat LEDs dynamically generated based on time signature -->
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Tap Tempo Button -->
+            <button
+              id="tapTempoBtn"
+              type="button"
+              class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200/80 dark:hover:bg-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-200 active:scale-95 transition cursor-pointer"
+            >
+              Tap
+            </button>
+
+            <!-- Start / Stop Metronome Button -->
+            <button
+              id="metroToggleBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-emerald-500 dark:bg-emerald-500 hover:brightness-105 text-white font-semibold text-sm shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg id="metroPlayIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg id="metroStopIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+              <span id="metroToggleText">Start</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BPM Stepper & Slider Row -->
+        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-baseline gap-1.5">
+              <span id="bpmDisplay" class="font-mono text-2xl font-extrabold text-zinc-900 dark:text-white">100</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">BPM</span>
+            </div>
+
+            <!-- Fine & Coarse Stepper Buttons -->
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-bpm-delta="-5"
+                class="bpm-step-btn px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 active:scale-95 transition"
+              >
+                -5
+              </button>
+              <button
+                type="button"
+                data-bpm-delta="-1"
+                class="bpm-step-btn w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm font-mono font-bold text-zinc-700 dark:text-zinc-300 active:scale-95 transition flex items-center justify-center"
+              >
+                -
+              </button>
+              <button
+                type="button"
+                data-bpm-delta="1"
+                class="bpm-step-btn w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm font-mono font-bold text-zinc-700 dark:text-zinc-300 active:scale-95 transition flex items-center justify-center"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                data-bpm-delta="5"
+                class="bpm-step-btn px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-300 active:scale-95 transition"
+              >
+                +5
+              </button>
+            </div>
+          </div>
+
+          <input
+            id="bpmSlider"
+            type="range"
+            min="40"
+            max="240"
+            value="100"
+            aria-label="Tempo in BPM"
+            class="ios-range w-full"
+          />
+        </div>
+
+        <!-- Time Signature & Accent Row -->
+        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <label for="timeSigSelect" class="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+              Time Sig:
+            </label>
+            <select
+              id="timeSigSelect"
+              class="font-mono text-xs font-bold bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 rounded-lg px-2.5 py-1.5 border border-zinc-200/80 dark:border-zinc-700/80 focus:outline-none"
+            >
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4" selected>4/4</option>
+              <option value="5">5/4</option>
+              <option value="6">6/8</option>
+              <option value="7">7/8</option>
+            </select>
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer">
+            <span class="text-xs font-medium text-zinc-600 dark:text-zinc-300">Accent Beat 1</span>
+            <input
+              type="checkbox"
+              id="accentBeatOneToggle"
+              checked
+              class="w-4 h-4 rounded accent-ios-blue dark:accent-ios-blueDark cursor-pointer"
+            />
+          </label>
+        </div>
+
+        <!-- Bars / Measures Configuration & Auto-Advance -->
+        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block">
+                Bars per Combination
+              </span>
+              <span class="text-[11px] text-zinc-400 dark:text-zinc-500">
+                Measures before switching
+              </span>
+            </div>
+
+            <!-- Bars Stepper -->
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="barsMinusBtn"
+                aria-label="Decrease bars"
+                class="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm font-mono font-bold text-zinc-700 dark:text-zinc-300 active:scale-95 transition flex items-center justify-center"
+              >
+                -
+              </button>
+              <span
+                id="barsCountDisplay"
+                class="font-mono text-sm font-extrabold w-8 text-center text-zinc-900 dark:text-white"
+              >
+                4
+              </span>
+              <button
+                type="button"
+                id="barsPlusBtn"
+                aria-label="Increase bars"
+                class="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-sm font-mono font-bold text-zinc-700 dark:text-zinc-300 active:scale-95 transition flex items-center justify-center"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Bar Presets -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] text-zinc-400 dark:text-zinc-500 mr-1">Presets:</span>
+            <button type="button" data-bars-preset="1" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">1</button>
+            <button type="button" data-bars-preset="2" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">2</button>
+            <button type="button" data-bars-preset="4" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">4</button>
+            <button type="button" data-bars-preset="8" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">8</button>
+            <button type="button" data-bars-preset="16" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">16</button>
+          </div>
+
+          <!-- Auto-Pick Toggle -->
+          <div class="flex items-center justify-between pt-1">
+            <label
+              for="autoAdvanceToggle"
+              class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 cursor-pointer"
+            >
+              Auto-pick next after <span id="autoAdvanceBarsText">4</span> bars
+            </label>
+            <label
+              class="ios-switch relative inline-flex items-center cursor-pointer shrink-0"
+            >
+              <input type="checkbox" id="autoAdvanceToggle" checked class="sr-only" />
+              <div
+                class="ios-slider w-12 h-7 bg-zinc-300 dark:bg-zinc-700 rounded-full transition-colors duration-200 p-0.5"
+              >
+                <div
+                  class="ios-knob w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-200"
+                ></div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </section>
 
       <!-- Settings & Deck Control Card -->
       <section
@@ -374,10 +484,10 @@
 
     <script>
       /**
-       * Combination Picker Web App
+       * Combination Picker + Precision Web Audio Metronome & Bars Counter
        * Generates all 90 ordered combinations: [af, bf, cf] x [1..10] x [ab, bb, cb]
        */
-      (function () {
+      function initApp() {
         // 1. Generate the exact 90 combinations in positional order
         const FIRST_SET = ["a", "b", "c"];
         const MIDDLE_SET = Array.from({ length: 10 }, (_, i) => i + 1);
@@ -392,7 +502,7 @@
           }
         }
 
-        const STORAGE_KEY = "combo_picker_state_v1";
+        const STORAGE_KEY = "combo_picker_state_v2";
         const MAX_HISTORY = 30;
 
         // 2. Application State
@@ -401,7 +511,23 @@
           avoidRepeats: false,
           remainingPool: [],
           history: [],
+          bpm: 100,
+          beatsPerBar: 4,
+          accentBeatOne: true,
+          barsPerCombo: 4,
+          autoAdvance: true,
         };
+
+        // Metronome Runtime State (not persisted)
+        let isPlaying = false;
+        let audioCtx = null;
+        let lookaheadTimer = null;
+        let nextNoteTime = 0.0;
+        let currentBeatInBar = 0; // 0-indexed (0 .. beatsPerBar - 1)
+        let currentBarInCycle = 1; // 1-indexed (1 .. barsPerCombo)
+        let tapTimestamps = [];
+        const SCHEDULE_AHEAD_TIME = 0.1; // seconds
+        const LOOKAHEAD_MS = 25.0; // milliseconds
 
         // 3. DOM Elements
         const currentComboEl = document.getElementById("currentCombo");
@@ -427,6 +553,29 @@
         const toastTextEl = document.getElementById("toastText");
         const clipboardFallback = document.getElementById("clipboardFallback");
 
+        // Metronome DOM Elements
+        const metroToggleBtn = document.getElementById("metroToggleBtn");
+        const metroPlayIcon = document.getElementById("metroPlayIcon");
+        const metroStopIcon = document.getElementById("metroStopIcon");
+        const metroToggleText = document.getElementById("metroToggleText");
+        const tapTempoBtn = document.getElementById("tapTempoBtn");
+        const bpmDisplay = document.getElementById("bpmDisplay");
+        const bpmSlider = document.getElementById("bpmSlider");
+        const bpmStepBtns = document.querySelectorAll(".bpm-step-btn");
+        const timeSigSelect = document.getElementById("timeSigSelect");
+        const accentBeatOneToggle = document.getElementById("accentBeatOneToggle");
+        const beatDotsContainer = document.getElementById("beatDotsContainer");
+        const barsMinusBtn = document.getElementById("barsMinusBtn");
+        const barsPlusBtn = document.getElementById("barsPlusBtn");
+        const barsCountDisplay = document.getElementById("barsCountDisplay");
+        const barsPresetBtns = document.querySelectorAll(".bars-preset-btn");
+        const autoAdvanceToggle = document.getElementById("autoAdvanceToggle");
+        const autoAdvanceBarsText = document.getElementById("autoAdvanceBarsText");
+        const liveMeasureBanner = document.getElementById("liveMeasureBanner");
+        const liveBarLabel = document.getElementById("liveBarLabel");
+        const liveNextHint = document.getElementById("liveNextHint");
+        const barDotsContainer = document.getElementById("barDotsContainer");
+
         let toastTimer = null;
 
         // 4. Fisher-Yates Shuffle Algorithm
@@ -450,7 +599,9 @@
 
         function loadState() {
           try {
-            const saved = localStorage.getItem(STORAGE_KEY);
+            const saved =
+              localStorage.getItem(STORAGE_KEY) ||
+              localStorage.getItem("combo_picker_state_v1");
             if (saved) {
               const parsed = JSON.parse(saved);
               state = {
@@ -462,6 +613,17 @@
                 history: Array.isArray(parsed.history)
                   ? parsed.history.slice(0, MAX_HISTORY)
                   : [],
+                bpm: clamp(Number(parsed.bpm) || 100, 40, 240),
+                beatsPerBar: clamp(Number(parsed.beatsPerBar) || 4, 2, 12),
+                accentBeatOne:
+                  parsed.accentBeatOne !== undefined
+                    ? Boolean(parsed.accentBeatOne)
+                    : true,
+                barsPerCombo: clamp(Number(parsed.barsPerCombo) || 4, 1, 32),
+                autoAdvance:
+                  parsed.autoAdvance !== undefined
+                    ? Boolean(parsed.autoAdvance)
+                    : true,
               };
             } else {
               state.remainingPool = createShuffledDeck();
@@ -469,6 +631,10 @@
           } catch (err) {
             state.remainingPool = createShuffledDeck();
           }
+        }
+
+        function clamp(val, min, max) {
+          return Math.min(Math.max(val, min), max);
         }
 
         // 6. Clipboard Helper with iOS/Safari Fallback
@@ -515,7 +681,257 @@
           }, 1800);
         }
 
-        // 7. UI Rendering
+        // 7. Web Audio API Precision Metronome Engine
+        function ensureAudioContext() {
+          if (!audioCtx) {
+            const AudioContextClass =
+              window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+        }
+
+        function playClickSound(time, isBeatOne, isFinalBeatBeforeSwitch) {
+          if (!audioCtx) return;
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          // Crisp percussive woodblock/sine click frequencies
+          let freq = 820; // regular beat
+          if (isBeatOne && state.accentBeatOne) {
+            freq = 1320; // accented downbeat
+          } else if (isFinalBeatBeforeSwitch && state.autoAdvance) {
+            freq = 990; // subtle cue on final beat before combo switch
+          }
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, time);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.55, time + 0.045);
+
+          const peakGain = isBeatOne && state.accentBeatOne ? 0.55 : 0.32;
+          gain.gain.setValueAtTime(0.001, time);
+          gain.gain.linearRampToValueAtTime(peakGain, time + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + 0.055);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(time);
+          osc.stop(time + 0.06);
+        }
+
+        function scheduleBeat(beatIndex, barNumber, time, shouldAutoPickNow) {
+          const isBeatOne = beatIndex === 0;
+          const isFinalBeat =
+            barNumber === state.barsPerCombo &&
+            beatIndex === state.beatsPerBar - 1;
+
+          playClickSound(time, isBeatOne, isFinalBeat);
+
+          // Schedule synchronized visual UI update
+          const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+          setTimeout(() => {
+            if (!isPlaying) return;
+            if (shouldAutoPickNow) {
+              pickRandom(true);
+            }
+            highlightBeatAndBar(beatIndex, barNumber);
+          }, delayMs);
+        }
+
+        function scheduler() {
+          while (nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_TIME) {
+            let shouldAutoPickNow = false;
+
+            // Check if we wrapped around to beat 0 of a new bar
+            if (currentBeatInBar === 0 && currentBarInCycle > state.barsPerCombo) {
+              currentBarInCycle = 1;
+              if (state.autoAdvance) {
+                shouldAutoPickNow = true;
+              }
+            }
+
+            scheduleBeat(
+              currentBeatInBar,
+              currentBarInCycle,
+              nextNoteTime,
+              shouldAutoPickNow,
+            );
+
+            // Advance time and counters for the next beat
+            const secondsPerBeat = 60.0 / state.bpm;
+            nextNoteTime += secondsPerBeat;
+
+            currentBeatInBar++;
+            if (currentBeatInBar >= state.beatsPerBar) {
+              currentBeatInBar = 0;
+              currentBarInCycle++;
+            }
+          }
+        }
+
+        function startMetronome() {
+          ensureAudioContext();
+
+          // If no combo is currently displayed, pick the first one immediately on start
+          if (!state.currentCombo) {
+            pickRandom(true);
+          }
+
+          isPlaying = true;
+          currentBeatInBar = 0;
+          currentBarInCycle = 1;
+          nextNoteTime = audioCtx.currentTime + 0.05;
+
+          lookaheadTimer = setInterval(scheduler, LOOKAHEAD_MS);
+          renderMetronomeControls();
+        }
+
+        function stopMetronome() {
+          isPlaying = false;
+          if (lookaheadTimer) {
+            clearInterval(lookaheadTimer);
+            lookaheadTimer = null;
+          }
+          currentBeatInBar = 0;
+          currentBarInCycle = 1;
+          renderMetronomeControls();
+          resetBeatDotsVisuals();
+        }
+
+        function toggleMetronome() {
+          if (isPlaying) {
+            stopMetronome();
+          } else {
+            startMetronome();
+          }
+        }
+
+        // 8. Visual Beat & Bar Indicators
+        function renderBeatDots() {
+          beatDotsContainer.innerHTML = "";
+          for (let i = 0; i < state.beatsPerBar; i++) {
+            const dot = document.createElement("span");
+            dot.dataset.beat = i;
+            dot.className =
+              "w-3 h-3 rounded-full bg-zinc-200 dark:bg-zinc-700 transition-transform duration-75";
+            beatDotsContainer.appendChild(dot);
+          }
+        }
+
+        function resetBeatDotsVisuals() {
+          const dots = beatDotsContainer.querySelectorAll("span");
+          dots.forEach((dot) => {
+            dot.className =
+              "w-3 h-3 rounded-full bg-zinc-200 dark:bg-zinc-700 transition-transform duration-75";
+          });
+        }
+
+        function highlightBeatAndBar(beatIndex, barNumber) {
+          const dots = beatDotsContainer.querySelectorAll("span");
+          dots.forEach((dot, idx) => {
+            if (idx === beatIndex) {
+              if (idx === 0 && state.accentBeatOne) {
+                dot.className =
+                  "w-3 h-3 rounded-full bg-amber-500 scale-125 shadow-sm shadow-amber-500/50 transition-transform duration-75";
+              } else {
+                dot.className =
+                  "w-3 h-3 rounded-full bg-ios-blue dark:bg-ios-blueDark scale-125 shadow-sm shadow-blue-500/50 transition-transform duration-75";
+              }
+            } else {
+              dot.className =
+                "w-3 h-3 rounded-full bg-zinc-200 dark:bg-zinc-700 transition-transform duration-75";
+            }
+          });
+
+          // Update Bar Progress Banner
+          liveBarLabel.textContent = `Bar ${barNumber} of ${state.barsPerCombo}`;
+          liveNextHint.textContent = state.autoAdvance
+            ? barNumber === state.barsPerCombo
+              ? "Next combo up!"
+              : `Auto-next after ${state.barsPerCombo} ${state.barsPerCombo === 1 ? "bar" : "bars"}`
+            : "Looping current combo";
+
+          renderBarPills(barNumber);
+        }
+
+        function renderBarPills(activeBar) {
+          barDotsContainer.innerHTML = "";
+          const maxVisiblePills = 16;
+          if (state.barsPerCombo > maxVisiblePills) {
+            // Compact progress bar for >16 bars
+            const track = document.createElement("div");
+            track.className =
+              "w-48 h-2 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden";
+            const fill = document.createElement("div");
+            const pct = Math.min(100, (activeBar / state.barsPerCombo) * 100);
+            fill.style.width = `${pct}%`;
+            fill.className =
+              "h-full bg-ios-blue dark:bg-ios-blueDark transition-all duration-150";
+            track.appendChild(fill);
+            barDotsContainer.appendChild(track);
+            return;
+          }
+
+          for (let b = 1; b <= state.barsPerCombo; b++) {
+            const pill = document.createElement("span");
+            if (b < activeBar) {
+              pill.className =
+                "h-2 w-4 rounded-full bg-ios-blue/40 dark:bg-ios-blueDark/40 transition-all";
+            } else if (b === activeBar) {
+              pill.className =
+                "h-2 w-6 rounded-full bg-ios-blue dark:bg-ios-blueDark transition-all";
+            } else {
+              pill.className =
+                "h-2 w-4 rounded-full bg-zinc-200 dark:bg-zinc-800 transition-all";
+            }
+            barDotsContainer.appendChild(pill);
+          }
+        }
+
+        function renderMetronomeControls() {
+          bpmDisplay.textContent = state.bpm;
+          bpmSlider.value = state.bpm;
+          timeSigSelect.value = String(state.beatsPerBar);
+          accentBeatOneToggle.checked = state.accentBeatOne;
+          barsCountDisplay.textContent = state.barsPerCombo;
+          autoAdvanceBarsText.textContent = state.barsPerCombo;
+          autoAdvanceToggle.checked = state.autoAdvance;
+
+          // Highlight active preset button if matching
+          barsPresetBtns.forEach((btn) => {
+            const presetVal = Number(btn.dataset.barsPreset);
+            if (presetVal === state.barsPerCombo) {
+              btn.className =
+                "bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-bold bg-ios-blue/15 dark:bg-ios-blueDark/20 text-ios-blue dark:text-ios-blueDark border border-ios-blue/30 dark:border-ios-blueDark/30 active:scale-95 transition";
+            } else {
+              btn.className =
+                "bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition";
+            }
+          });
+
+          // Toggle Start / Stop button appearance
+          if (isPlaying) {
+            metroToggleBtn.className =
+              "px-4 py-2.5 rounded-xl bg-rose-500 hover:brightness-105 text-white font-semibold text-sm shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer";
+            metroPlayIcon.classList.add("hidden");
+            metroStopIcon.classList.remove("hidden");
+            metroToggleText.textContent = "Stop";
+            liveMeasureBanner.classList.remove("hidden");
+          } else {
+            metroToggleBtn.className =
+              "px-4 py-2.5 rounded-xl bg-emerald-500 hover:brightness-105 text-white font-semibold text-sm shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer";
+            metroPlayIcon.classList.remove("hidden");
+            metroStopIcon.classList.add("hidden");
+            metroToggleText.textContent = "Start";
+            liveMeasureBanner.classList.add("hidden");
+          }
+        }
+
+        // 9. UI Rendering (Main Card & History)
         function renderUI(animate = false) {
           // Update Main Display
           if (state.currentCombo) {
@@ -571,11 +987,20 @@
           }
         }
 
-        // 8. Core Actions
-        function pickRandom() {
-          // Trigger subtle haptic vibration on supported devices
-          if (navigator.vibrate) {
+        // 10. Core Actions
+        function pickRandom(fromMetronome = false) {
+          // Trigger subtle haptic vibration on manual taps
+          if (!fromMetronome && navigator.vibrate) {
             navigator.vibrate(12);
+          }
+
+          // If user manually clicks Pick Random while metronome is playing, reset bar cycle to Bar 1
+          if (!fromMetronome && isPlaying) {
+            currentBarInCycle = 1;
+            highlightBeatAndBar(
+              currentBeatInBar === 0 ? 0 : currentBeatInBar - 1,
+              1,
+            );
           }
 
           let nextCombo;
@@ -602,6 +1027,51 @@
           renderUI(true);
         }
 
+        function setBpm(newBpm) {
+          state.bpm = clamp(Math.round(newBpm), 40, 240);
+          saveState();
+          renderMetronomeControls();
+        }
+
+        function handleTapTempo() {
+          ensureAudioContext();
+          const now = performance.now();
+          if (
+            tapTimestamps.length > 0 &&
+            now - tapTimestamps[tapTimestamps.length - 1] > 2000
+          ) {
+            tapTimestamps = [];
+          }
+          tapTimestamps.push(now);
+          if (tapTimestamps.length > 5) {
+            tapTimestamps.shift();
+          }
+          if (tapTimestamps.length >= 2) {
+            let totalIntervals = 0;
+            for (let i = 1; i < tapTimestamps.length; i++) {
+              totalIntervals += tapTimestamps[i] - tapTimestamps[i - 1];
+            }
+            const avgIntervalMs = totalIntervals / (tapTimestamps.length - 1);
+            const tappedBpm = Math.round(60000 / avgIntervalMs);
+            setBpm(tappedBpm);
+          }
+        }
+
+        function setBarsPerCombo(newBars) {
+          state.barsPerCombo = clamp(Math.round(newBars), 1, 32);
+          if (currentBarInCycle > state.barsPerCombo) {
+            currentBarInCycle = 1;
+          }
+          saveState();
+          renderMetronomeControls();
+          if (isPlaying) {
+            highlightBeatAndBar(
+              currentBeatInBar === 0 ? 0 : currentBeatInBar - 1,
+              currentBarInCycle,
+            );
+          }
+        }
+
         function handleToggleChange() {
           state.avoidRepeats = noRepeatToggle.checked;
           if (state.avoidRepeats && state.remainingPool.length === 0) {
@@ -625,46 +1095,120 @@
           showToast("History cleared");
         }
 
-        // 9. Event Listeners
-        pickBtn.addEventListener("click", pickRandom);
+        // 11. Event Listeners
+        if (pickBtn) pickBtn.addEventListener("click", () => pickRandom(false));
 
-        copyCurrentBtn.addEventListener("click", () => {
-          if (state.currentCombo) {
-            copyText(state.currentCombo);
-          } else {
-            showToast("Pick a combination first");
-          }
+        if (copyCurrentBtn) {
+          copyCurrentBtn.addEventListener("click", () => {
+            if (state.currentCombo) {
+              copyText(state.currentCombo);
+            } else {
+              showToast("Pick a combination first");
+            }
+          });
+        }
+
+        if (noRepeatToggle) noRepeatToggle.addEventListener("change", handleToggleChange);
+        if (resetDeckBtn) resetDeckBtn.addEventListener("click", handleResetDeck);
+        if (clearHistoryBtn) clearHistoryBtn.addEventListener("click", handleClearHistory);
+
+        if (copyAllHistoryBtn) {
+          copyAllHistoryBtn.addEventListener("click", () => {
+            if (state.history.length > 0) {
+              copyText(
+                state.history.join("\n"),
+                `Copied ${state.history.length} recent picks`,
+              );
+            }
+          });
+        }
+
+        // Metronome & Bars Event Listeners
+        if (metroToggleBtn) metroToggleBtn.addEventListener("click", toggleMetronome);
+        if (tapTempoBtn) tapTempoBtn.addEventListener("click", handleTapTempo);
+
+        if (bpmSlider) {
+          bpmSlider.addEventListener("input", (e) => {
+            setBpm(Number(e.target.value));
+          });
+        }
+
+        bpmStepBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const delta = Number(btn.dataset.bpmDelta);
+            setBpm(state.bpm + delta);
+          });
         });
 
-        noRepeatToggle.addEventListener("change", handleToggleChange);
-        resetDeckBtn.addEventListener("click", handleResetDeck);
-        clearHistoryBtn.addEventListener("click", handleClearHistory);
+        if (timeSigSelect) {
+          timeSigSelect.addEventListener("change", (e) => {
+            state.beatsPerBar = clamp(Number(e.target.value) || 4, 2, 12);
+            currentBeatInBar = 0;
+            saveState();
+            renderBeatDots();
+          });
+        }
 
-        copyAllHistoryBtn.addEventListener("click", () => {
-          if (state.history.length > 0) {
-            copyText(
-              state.history.join("\n"),
-              `Copied ${state.history.length} recent picks`,
-            );
-          }
+        if (accentBeatOneToggle) {
+          accentBeatOneToggle.addEventListener("change", (e) => {
+            state.accentBeatOne = e.target.checked;
+            saveState();
+          });
+        }
+
+        if (barsMinusBtn) {
+          barsMinusBtn.addEventListener("click", () => {
+            setBarsPerCombo(state.barsPerCombo - 1);
+          });
+        }
+
+        if (barsPlusBtn) {
+          barsPlusBtn.addEventListener("click", () => {
+            setBarsPerCombo(state.barsPerCombo + 1);
+          });
+        }
+
+        barsPresetBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setBarsPerCombo(Number(btn.dataset.barsPreset));
+          });
         });
 
-        // Spacebar support for iPad Magic Keyboard / Desktop
+        if (autoAdvanceToggle) {
+          autoAdvanceToggle.addEventListener("change", (e) => {
+            state.autoAdvance = e.target.checked;
+            saveState();
+            renderMetronomeControls();
+          });
+        }
+
+        // Keyboard Shortcuts (Space = Pick, M = Metronome)
         document.addEventListener("keydown", (e) => {
-          if (
-            e.code === "Space" &&
-            document.activeElement.tagName !== "BUTTON" &&
-            document.activeElement.tagName !== "INPUT"
-          ) {
+          const tag = document.activeElement ? document.activeElement.tagName : "";
+          if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+            return;
+          }
+          if (e.code === "Space" && tag !== "BUTTON") {
             e.preventDefault();
-            pickRandom();
+            pickRandom(false);
+          } else if (e.code === "KeyM") {
+            e.preventDefault();
+            toggleMetronome();
           }
         });
 
         // Initialize App
         loadState();
+        renderBeatDots();
+        renderMetronomeControls();
         renderUI(false);
-      })();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
     </script>
   </body>
 </html>

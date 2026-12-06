@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+
+    <!-- Apple Web App Meta Tags for Full-Screen Home Screen Mode -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Combo Picker" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#F2F2F7"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#000000"
+    />
+
+    <title>Combination Picker</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        darkMode: "media",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                "Inter",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "sans-serif",
+              ],
+              mono: [
+                "JetBrains Mono",
+                "ui-monospace",
+                "SFMono-Regular",
+                "monospace",
+              ],
+            },
+            colors: {
+              ios: {
+                bgLight: "#F2F2F7",
+                cardLight: "#FFFFFF",
+                bgDark: "#000000",
+                cardDark: "#1C1C1E",
+                blue: "#007AFF",
+                blueDark: "#0A84FF",
+                green: "#34C759",
+                greenDark: "#30D158",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Custom Spring & Touch Animations */
+      body {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        user-select: none;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0.4;
+          transform: scale(0.92);
+        }
+        60% {
+          opacity: 1;
+          transform: scale(1.03);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .animate-pop {
+        animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Smooth iOS Toggle Switch */
+      .ios-switch input:checked + .ios-slider {
+        background-color: #34c759;
+      }
+      @media (prefers-color-scheme: dark) {
+        .ios-switch input:checked + .ios-slider {
+          background-color: #30d158;
+        }
+      }
+      .ios-switch input:checked + .ios-slider .ios-knob {
+        transform: translateX(20px);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-ios-bgLight dark:bg-ios-bgDark text-zinc-900 dark:text-zinc-50 min-h-[100dvh] flex flex-col justify-between items-center transition-colors duration-200"
+  >
+    <!-- Toast Notification Banner -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed top-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2"
+    >
+      <div
+        class="bg-zinc-900/90 dark:bg-zinc-100/95 text-white dark:text-zinc-900 backdrop-blur-md px-4 py-2 rounded-full text-sm font-medium shadow-lg flex items-center gap-2"
+      >
+        <svg
+          class="w-4 h-4 text-emerald-400 dark:text-emerald-600"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M5 13l4 4L19 7"
+          ></path>
+        </svg>
+        <span id="toastText">Copied to clipboard</span>
+      </div>
+    </div>
+
+    <!-- Top Header -->
+    <header
+      class="w-full max-w-2xl px-6 pt-6 pb-2 flex items-center justify-between"
+    >
+      <div>
+        <h1
+          class="text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
+        >
+          Combination Picker
+        </h1>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400">
+          90 Ordered Combinations (af–cf • 1–10 • ab–cb)
+        </p>
+      </div>
+      <button
+        id="copyCurrentBtn"
+        title="Copy current combination"
+        class="p-2.5 rounded-full bg-white dark:bg-zinc-800/90 border border-zinc-200/80 dark:border-zinc-700/80 text-zinc-600 dark:text-zinc-300 hover:text-ios-blue dark:hover:text-ios-blueDark active:scale-95 transition shadow-sm"
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+        >
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path
+            d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+          ></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main
+      class="w-full max-w-2xl px-5 py-4 flex-1 flex flex-col justify-center items-center gap-6"
+    >
+      <!-- Primary Display Card -->
+      <section
+        class="w-full bg-ios-cardLight dark:bg-ios-cardDark rounded-3xl p-8 sm:p-12 shadow-sm border border-zinc-200/70 dark:border-zinc-800/90 flex flex-col items-center justify-center text-center relative overflow-hidden"
+      >
+        <span
+          class="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500 mb-3"
+        >
+          Selected Combination
+        </span>
+
+        <!-- Big Monospace Result -->
+        <div id="displayWrapper" class="my-2">
+          <div
+            id="currentCombo"
+            class="font-mono font-extrabold text-5xl sm:text-7xl tracking-tight text-zinc-900 dark:text-white select-all"
+          >
+            Tap to Pick
+          </div>
+        </div>
+
+        <!-- Positional Breakdown Pill -->
+        <div
+          id="breakdownBadges"
+          class="mt-4 flex items-center gap-2 opacity-0 transition-opacity duration-200"
+        >
+          <span
+            id="badgeFirst"
+            class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-blue-500/10 text-blue-600 dark:bg-blue-400/15 dark:text-blue-400"
+            >af</span
+          >
+          <span class="text-zinc-300 dark:text-zinc-700">•</span>
+          <span
+            id="badgeMiddle"
+            class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-purple-500/10 text-purple-600 dark:bg-purple-400/15 dark:text-purple-400"
+            >1</span
+          >
+          <span class="text-zinc-300 dark:text-zinc-700">•</span>
+          <span
+            id="badgeLast"
+            class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-amber-500/10 text-amber-600 dark:bg-amber-400/15 dark:text-amber-400"
+            >ab</span
+          >
+        </div>
+
+        <!-- Deck Counter Status -->
+        <div
+          id="deckStatusContainer"
+          class="mt-5 pt-4 border-t border-zinc-100 dark:border-zinc-800/80 w-full max-w-xs flex items-center justify-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400 hidden"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="deckCounterText">90 of 90 remaining</span>
+        </div>
+      </section>
+
+      <!-- Primary Action Button -->
+      <div class="w-full max-w-md flex flex-col items-center gap-2">
+        <button
+          id="pickBtn"
+          class="w-full py-4 px-6 rounded-2xl bg-ios-blue dark:bg-ios-blueDark hover:brightness-105 active:scale-[0.98] text-white font-semibold text-xl shadow-md shadow-blue-500/20 dark:shadow-blue-500/10 transition-all duration-150 flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <!-- Die Icon -->
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="4" ry="4"></rect>
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+            <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span>Pick Random</span>
+        </button>
+        <span
+          class="hidden md:inline-block text-[11px] text-zinc-400 dark:text-zinc-500"
+        >
+          Tip: Press
+          <kbd
+            class="px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 font-mono text-[10px]"
+            >Space</kbd
+          >
+          on iPad Magic Keyboard to pick
+        </span>
+      </div>
+
+      <!-- Settings & Deck Control Card -->
+      <section
+        class="w-full max-w-md bg-ios-cardLight dark:bg-ios-cardDark rounded-2xl px-5 py-4 shadow-sm border border-zinc-200/70 dark:border-zinc-800/90 flex flex-col gap-3"
+      >
+        <div class="flex items-center justify-between">
+          <div class="pr-4">
+            <label
+              for="noRepeatToggle"
+              class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 block cursor-pointer"
+            >
+              No repeats until all 90 used
+            </label>
+            <span class="text-xs text-zinc-500 dark:text-zinc-400">
+              Draws like a shuffled deck without duplicates
+            </span>
+          </div>
+
+          <!-- iOS Style Toggle -->
+          <label
+            class="ios-switch relative inline-flex items-center cursor-pointer shrink-0"
+          >
+            <input type="checkbox" id="noRepeatToggle" class="sr-only" />
+            <div
+              class="ios-slider w-12 h-7 bg-zinc-300 dark:bg-zinc-700 rounded-full transition-colors duration-200 p-0.5"
+            >
+              <div
+                class="ios-knob w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-200"
+              ></div>
+            </div>
+          </label>
+        </div>
+
+        <!-- Manual Reset Deck Row (Visible when No-Repeat is enabled) -->
+        <div
+          id="resetDeckRow"
+          class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between hidden"
+        >
+          <span class="text-xs text-zinc-500 dark:text-zinc-400"
+            >Need a fresh 90-item shuffle?</span
+          >
+          <button
+            id="resetDeckBtn"
+            class="text-xs font-semibold text-ios-blue dark:text-ios-blueDark hover:underline active:opacity-70 px-2.5 py-1.5 rounded-lg bg-blue-500/10 dark:bg-blue-400/15 transition"
+          >
+            Reset Deck
+          </button>
+        </div>
+      </section>
+
+      <!-- Recent History Strip -->
+      <section
+        id="historySection"
+        class="w-full max-w-md flex flex-col gap-2.5 hidden"
+      >
+        <div class="flex items-center justify-between px-1">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500"
+          >
+            Recent Picks (Tap to Copy)
+          </span>
+          <div class="flex items-center gap-3">
+            <button
+              id="copyAllHistoryBtn"
+              class="text-xs font-medium text-ios-blue dark:text-ios-blueDark hover:underline"
+            >
+              Copy List
+            </button>
+            <button
+              id="clearHistoryBtn"
+              class="text-xs font-medium text-rose-500 dark:text-rose-400 hover:underline"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div id="historyList" class="flex flex-wrap gap-2">
+          <!-- History pills injected here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Subtle Footer -->
+    <footer class="w-full max-w-2xl px-6 py-4 text-center">
+      <p class="text-[11px] text-zinc-400 dark:text-zinc-600">
+        Runs 100% offline • Tap Share → Add to Home Screen on iPad/iOS
+      </p>
+    </footer>
+
+    <!-- Hidden textarea fallback for reliable iOS clipboard copying -->
+    <textarea
+      id="clipboardFallback"
+      class="fixed -top-96 left-0 opacity-0 pointer-events-none"
+      readonly
+    ></textarea>
+
+    <script>
+      /**
+       * Combination Picker Web App
+       * Generates all 90 ordered combinations: [af, bf, cf] x [1..10] x [ab, bb, cb]
+       */
+      (function () {
+        // 1. Generate the exact 90 combinations in positional order
+        const FIRST_SET = ["a", "b", "c"];
+        const MIDDLE_SET = Array.from({ length: 10 }, (_, i) => i + 1);
+        const LAST_SET = ["a", "b", "c"];
+
+        const ALL_COMBINATIONS = [];
+        for (const f of FIRST_SET) {
+          for (const m of MIDDLE_SET) {
+            for (const l of LAST_SET) {
+              ALL_COMBINATIONS.push(`${f}-${m}-${l}`);
+            }
+          }
+        }
+
+        const STORAGE_KEY = "combo_picker_state_v1";
+        const MAX_HISTORY = 30;
+
+        // 2. Application State
+        let state = {
+          currentCombo: null,
+          avoidRepeats: false,
+          remainingPool: [],
+          history: [],
+        };
+
+        // 3. DOM Elements
+        const currentComboEl = document.getElementById("currentCombo");
+        const displayWrapper = document.getElementById("displayWrapper");
+        const breakdownBadges = document.getElementById("breakdownBadges");
+        const badgeFirst = document.getElementById("badgeFirst");
+        const badgeMiddle = document.getElementById("badgeMiddle");
+        const badgeLast = document.getElementById("badgeLast");
+        const deckStatusContainer = document.getElementById(
+          "deckStatusContainer",
+        );
+        const deckCounterText = document.getElementById("deckCounterText");
+        const pickBtn = document.getElementById("pickBtn");
+        const copyCurrentBtn = document.getElementById("copyCurrentBtn");
+        const noRepeatToggle = document.getElementById("noRepeatToggle");
+        const resetDeckRow = document.getElementById("resetDeckRow");
+        const resetDeckBtn = document.getElementById("resetDeckBtn");
+        const historySection = document.getElementById("historySection");
+        const historyList = document.getElementById("historyList");
+        const copyAllHistoryBtn = document.getElementById("copyAllHistoryBtn");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+        const toastEl = document.getElementById("toast");
+        const toastTextEl = document.getElementById("toastText");
+        const clipboardFallback = document.getElementById("clipboardFallback");
+
+        let toastTimer = null;
+
+        // 4. Fisher-Yates Shuffle Algorithm
+        function createShuffledDeck() {
+          const deck = [...ALL_COMBINATIONS];
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+          }
+          return deck;
+        }
+
+        // 5. Persistence (LocalStorage)
+        function saveState() {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (err) {
+            console.warn("Could not save state to localStorage:", err);
+          }
+        }
+
+        function loadState() {
+          try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+              const parsed = JSON.parse(saved);
+              state = {
+                currentCombo: parsed.currentCombo || null,
+                avoidRepeats: Boolean(parsed.avoidRepeats),
+                remainingPool: Array.isArray(parsed.remainingPool)
+                  ? parsed.remainingPool
+                  : createShuffledDeck(),
+                history: Array.isArray(parsed.history)
+                  ? parsed.history.slice(0, MAX_HISTORY)
+                  : [],
+              };
+            } else {
+              state.remainingPool = createShuffledDeck();
+            }
+          } catch (err) {
+            state.remainingPool = createShuffledDeck();
+          }
+        }
+
+        // 6. Clipboard Helper with iOS/Safari Fallback
+        function copyText(text, customMessage) {
+          if (!text) return;
+
+          const showSuccess = () => {
+            showToast(customMessage || `Copied "${text}"`);
+          };
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard
+              .writeText(text)
+              .then(showSuccess)
+              .catch(() => {
+                fallbackCopy(text, showSuccess);
+              });
+          } else {
+            fallbackCopy(text, showSuccess);
+          }
+        }
+
+        function fallbackCopy(text, callback) {
+          clipboardFallback.value = text;
+          clipboardFallback.select();
+          clipboardFallback.setSelectionRange(0, 99999);
+          try {
+            document.execCommand("copy");
+            if (callback) callback();
+          } catch (err) {
+            showToast("Press & hold to copy");
+          }
+        }
+
+        function showToast(message) {
+          toastTextEl.textContent = message;
+          toastEl.classList.remove("opacity-0", "-translate-y-2");
+          toastEl.classList.add("opacity-100", "translate-y-0");
+
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove("opacity-100", "translate-y-0");
+            toastEl.classList.add("opacity-0", "-translate-y-2");
+          }, 1800);
+        }
+
+        // 7. UI Rendering
+        function renderUI(animate = false) {
+          // Update Main Display
+          if (state.currentCombo) {
+            currentComboEl.textContent = state.currentCombo;
+            const parts = state.currentCombo.split("-");
+            if (parts.length === 3) {
+              badgeFirst.textContent = parts[0];
+              badgeMiddle.textContent = parts[1];
+              badgeLast.textContent = parts[2];
+              breakdownBadges.classList.remove("opacity-0");
+            }
+          } else {
+            currentComboEl.textContent = "Tap to Pick";
+            breakdownBadges.classList.add("opacity-0");
+          }
+
+          if (animate) {
+            displayWrapper.classList.remove("animate-pop");
+            void displayWrapper.offsetWidth; // trigger reflow
+            displayWrapper.classList.add("animate-pop");
+          }
+
+          // Update Toggle & Deck Status
+          noRepeatToggle.checked = state.avoidRepeats;
+          if (state.avoidRepeats) {
+            deckStatusContainer.classList.remove("hidden");
+            resetDeckRow.classList.remove("hidden");
+            deckCounterText.textContent = `${state.remainingPool.length} of ${ALL_COMBINATIONS.length} remaining in deck`;
+          } else {
+            deckStatusContainer.classList.add("hidden");
+            resetDeckRow.classList.add("hidden");
+          }
+
+          // Update History Strip
+          if (state.history.length > 0) {
+            historySection.classList.remove("hidden");
+            historyList.innerHTML = "";
+            state.history.forEach((item, index) => {
+              const pill = document.createElement("button");
+              pill.type = "button";
+              pill.textContent = item;
+              pill.title = "Tap to copy";
+              pill.className =
+                index === 0
+                  ? "font-mono text-xs font-bold px-3 py-1.5 rounded-full bg-ios-blue/15 dark:bg-ios-blueDark/20 text-ios-blue dark:text-ios-blueDark border border-ios-blue/30 dark:border-ios-blueDark/30 active:scale-95 transition cursor-pointer"
+                  : "font-mono text-xs font-medium px-3 py-1.5 rounded-full bg-white dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-700/80 hover:border-zinc-400 dark:hover:border-zinc-500 active:scale-95 transition cursor-pointer";
+
+              pill.addEventListener("click", () => copyText(item));
+              historyList.appendChild(pill);
+            });
+          } else {
+            historySection.classList.add("hidden");
+          }
+        }
+
+        // 8. Core Actions
+        function pickRandom() {
+          // Trigger subtle haptic vibration on supported devices
+          if (navigator.vibrate) {
+            navigator.vibrate(12);
+          }
+
+          let nextCombo;
+          if (state.avoidRepeats) {
+            if (state.remainingPool.length === 0) {
+              state.remainingPool = createShuffledDeck();
+              showToast("Deck completed! Reshuffled all 90.");
+            }
+            nextCombo = state.remainingPool.pop();
+          } else {
+            const randomIndex = Math.floor(
+              Math.random() * ALL_COMBINATIONS.length,
+            );
+            nextCombo = ALL_COMBINATIONS[randomIndex];
+          }
+
+          state.currentCombo = nextCombo;
+          state.history.unshift(nextCombo);
+          if (state.history.length > MAX_HISTORY) {
+            state.history.pop();
+          }
+
+          saveState();
+          renderUI(true);
+        }
+
+        function handleToggleChange() {
+          state.avoidRepeats = noRepeatToggle.checked;
+          if (state.avoidRepeats && state.remainingPool.length === 0) {
+            state.remainingPool = createShuffledDeck();
+          }
+          saveState();
+          renderUI(false);
+        }
+
+        function handleResetDeck() {
+          state.remainingPool = createShuffledDeck();
+          saveState();
+          renderUI(false);
+          showToast("Deck reshuffled (90 of 90)");
+        }
+
+        function handleClearHistory() {
+          state.history = [];
+          saveState();
+          renderUI(false);
+          showToast("History cleared");
+        }
+
+        // 9. Event Listeners
+        pickBtn.addEventListener("click", pickRandom);
+
+        copyCurrentBtn.addEventListener("click", () => {
+          if (state.currentCombo) {
+            copyText(state.currentCombo);
+          } else {
+            showToast("Pick a combination first");
+          }
+        });
+
+        noRepeatToggle.addEventListener("change", handleToggleChange);
+        resetDeckBtn.addEventListener("click", handleResetDeck);
+        clearHistoryBtn.addEventListener("click", handleClearHistory);
+
+        copyAllHistoryBtn.addEventListener("click", () => {
+          if (state.history.length > 0) {
+            copyText(
+              state.history.join("\n"),
+              `Copied ${state.history.length} recent picks`,
+            );
+          }
+        });
+
+        // Spacebar support for iPad Magic Keyboard / Desktop
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.code === "Space" &&
+            document.activeElement.tagName !== "BUTTON" &&
+            document.activeElement.tagName !== "INPUT"
+          ) {
+            e.preventDefault();
+            pickRandom();
+          }
+        });
+
+        // Initialize App
+        loadState();
+        renderUI(false);
+      })();
+    </script>
+  </body>
+</html>
