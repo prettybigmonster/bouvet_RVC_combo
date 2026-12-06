@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Combination Picker — Unit Test Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "media",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "-apple-system", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-zinc-100 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-screen p-4 sm:p-8"
+  >
+    <div class="max-w-3xl mx-auto flex flex-col gap-6">
+      <!-- Header -->
+      <header
+        class="bg-white dark:bg-zinc-900 rounded-2xl p-6 shadow-sm border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">
+            Combination Picker — Unit Test Suite
+          </h1>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+            Automated browser assertions for combinatorics, deck shuffle, metronome math, and state persistence.
+          </p>
+        </div>
+        <button
+          id="rerunBtn"
+          class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-semibold text-sm shadow-sm transition cursor-pointer shrink-0"
+        >
+          Re-run All Tests
+        </button>
+      </header>
+
+      <!-- Summary Banner -->
+      <section
+        id="summaryBanner"
+        class="rounded-2xl p-5 border flex items-center justify-between transition-colors"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            id="summaryBadge"
+            class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg"
+          >
+            ...
+          </div>
+          <div>
+            <h2 id="summaryTitle" class="font-bold text-base">Running tests...</h2>
+            <p id="summarySubtitle" class="text-xs opacity-80">
+              Evaluating assertions
+            </p>
+          </div>
+        </div>
+        <div class="font-mono text-sm font-bold" id="summaryStats">0 / 0</div>
+      </section>
+
+      <!-- Test Results Container -->
+      <section id="resultsContainer" class="flex flex-col gap-4"></section>
+    </div>
+
+    <script>
+      /**
+       * Minimalist Zero-Dependency Test Runner & Assertion Library
+       */
+      class TestRunner {
+        constructor() {
+          this.suites = [];
+          this.currentSuite = null;
+        }
+
+        describe(name, fn) {
+          this.currentSuite = { name, tests: [] };
+          this.suites.push(this.currentSuite);
+          fn();
+          this.currentSuite = null;
+        }
+
+        it(name, fn) {
+          if (!this.currentSuite) {
+            this.describe("General", () => {});
+          }
+          this.currentSuite.tests.push({ name, fn });
+        }
+
+        async runAll() {
+          const results = [];
+          let passedCount = 0;
+          let failedCount = 0;
+
+          for (const suite of this.suites) {
+            const suiteResult = { name: suite.name, tests: [] };
+            for (const test of suite.tests) {
+              const start = performance.now();
+              try {
+                await test.fn();
+                const duration = (performance.now() - start).toFixed(2);
+                suiteResult.tests.push({
+                  name: test.name,
+                  passed: true,
+                  duration,
+                });
+                passedCount++;
+              } catch (err) {
+                const duration = (performance.now() - start).toFixed(2);
+                suiteResult.tests.push({
+                  name: test.name,
+                  passed: false,
+                  error: err.message || String(err),
+                  duration,
+                });
+                failedCount++;
+              }
+            }
+            results.push(suiteResult);
+          }
+
+          return { results, passedCount, failedCount };
+        }
+      }
+
+      // Assertion Helpers
+      const assert = {
+        equal(actual, expected, msg = "") {
+          if (actual !== expected) {
+            throw new Error(
+              `${msg ? msg + " — " : ""}Expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`
+            );
+          }
+        },
+        deepEqual(actual, expected, msg = "") {
+          const a = JSON.stringify(actual);
+          const b = JSON.stringify(expected);
+          if (a !== b) {
+            throw new Error(
+              `${msg ? msg + " — " : ""}Expected ${b}, got ${a}`
+            );
+          }
+        },
+        ok(value, msg = "Expected truthy value") {
+          if (!value) {
+            throw new Error(msg);
+          }
+        },
+        includes(array, item, msg = "") {
+          if (!array.includes(item)) {
+            throw new Error(
+              `${msg ? msg + " — " : ""}Expected array to include ${JSON.stringify(item)}`
+            );
+          }
+        },
+      };
+
+      /**
+       * Extracted Core Logic Under Test (mirrors combination_picker.html)
+       */
+      function generateAllCombinations() {
+        const FIRST_SET = ["a", "b", "c"];
+        const MIDDLE_SET = Array.from({ length: 10 }, (_, i) => i + 1);
+        const LAST_SET = ["a", "b", "c"];
+
+        const list = [];
+        for (const f of FIRST_SET) {
+          for (const m of MIDDLE_SET) {
+            for (const l of LAST_SET) {
+              list.push(`${f}-${m}-${l}`);
+            }
+          }
+        }
+        return list;
+      }
+
+      function createShuffledDeck(sourceDeck) {
+        const deck = [...sourceDeck];
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        return deck;
+      }
+
+      function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+      }
+
+      function calculateTapBpm(timestamps) {
+        if (!Array.isArray(timestamps) || timestamps.length < 2) return null;
+        let totalIntervals = 0;
+        for (let i = 1; i < timestamps.length; i++) {
+          totalIntervals += timestamps[i] - timestamps[i - 1];
+        }
+        const avgIntervalMs = totalIntervals / (timestamps.length - 1);
+        return clamp(Math.round(60000 / avgIntervalMs), 40, 240);
+      }
+
+      function simulateMetronomeStep(beatState, config) {
+        // Simulates advancing one beat and returning whether auto-pick triggers
+        let { currentBeatInBar, currentBarInCycle } = beatState;
+        const { beatsPerBar, barsPerCombo, autoAdvance } = config;
+
+        let shouldAutoPick = false;
+        if (currentBeatInBar === 0 && currentBarInCycle > barsPerCombo) {
+          currentBarInCycle = 1;
+          if (autoAdvance) {
+            shouldAutoPick = true;
+          }
+        }
+
+        const scheduledBeat = currentBeatInBar;
+        const scheduledBar = currentBarInCycle;
+
+        currentBeatInBar++;
+        if (currentBeatInBar >= beatsPerBar) {
+          currentBeatInBar = 0;
+          currentBarInCycle++;
+        }
+
+        return {
+          scheduledBeat,
+          scheduledBar,
+          shouldAutoPick,
+          nextState: { currentBeatInBar, currentBarInCycle },
+        };
+      }
+
+      /**
+       * Define Test Suites
+       */
+      const runner = new TestRunner();
+
+      runner.describe("1. Combination Generation & Ordering", () => {
+        const combos = generateAllCombinations();
+
+        runner.it("generates exactly 90 combinations (3 x 10 x 3)", () => {
+          assert.equal(combos.length, 90);
+        });
+
+        runner.it("contains 90 strictly unique strings with no duplicates", () => {
+          const uniqueSet = new Set(combos);
+          assert.equal(uniqueSet.size, 90);
+        });
+
+        runner.it("follows exact lexicographical positional order", () => {
+          assert.equal(combos[0], "a-1-a", "First item mismatch");
+          assert.equal(combos[1], "a-1-b", "Second item mismatch");
+          assert.equal(combos[2], "a-1-c", "Third item mismatch");
+          assert.equal(combos[3], "a-2-a", "Fourth item mismatch");
+          assert.equal(combos[29], "a-10-c", "End of a block mismatch");
+          assert.equal(combos[30], "b-1-a", "Start of b block mismatch");
+          assert.equal(combos[60], "c-1-a", "Start of c block mismatch");
+          assert.equal(combos[89], "c-10-c", "Final item mismatch");
+        });
+
+        runner.it("enforces format <a|b|c>-<1..10>-<a|b|c> on every item", () => {
+          const pattern = /^(a|b|c)-([1-9]|10)-(a|b|c)$/;
+          for (const item of combos) {
+            assert.ok(pattern.test(item), `Invalid format: ${item}`);
+          }
+        });
+      });
+
+      runner.describe("2. Fisher-Yates No-Repeat Shuffle Deck", () => {
+        const combos = generateAllCombinations();
+
+        runner.it("preserves all 90 elements without loss or duplication", () => {
+          const shuffled = createShuffledDeck(combos);
+          assert.equal(shuffled.length, 90);
+          assert.equal(new Set(shuffled).size, 90);
+          assert.deepEqual([...shuffled].sort(), [...combos].sort());
+        });
+
+        runner.it("draws all 90 items in No-Repeat mode before reshuffling", () => {
+          let pool = createShuffledDeck(combos);
+          const drawn = new Set();
+
+          for (let i = 0; i < 90; i++) {
+            assert.ok(pool.length > 0, `Pool emptied prematurely at step ${i}`);
+            const card = pool.pop();
+            assert.ok(!drawn.has(card), `Duplicate drawn before exhaustion: ${card}`);
+            drawn.add(card);
+          }
+
+          assert.equal(pool.length, 0);
+          assert.equal(drawn.size, 90);
+        });
+      });
+
+      runner.describe("3. Metronome Timing, Tap Tempo & Clamping", () => {
+        runner.it("clamps BPM strictly between 40 and 240", () => {
+          assert.equal(clamp(15, 40, 240), 40);
+          assert.equal(clamp(120, 40, 240), 120);
+          assert.equal(clamp(300, 40, 240), 240);
+        });
+
+        runner.it("clamps Bars/Measures strictly between 1 and 32", () => {
+          assert.equal(clamp(0, 1, 32), 1);
+          assert.equal(clamp(8, 1, 32), 8);
+          assert.equal(clamp(64, 1, 32), 32);
+        });
+
+        runner.it("calculates accurate BPM from tap intervals", () => {
+          // 500ms interval = 120 BPM
+          assert.equal(calculateTapBpm([1000, 1500, 2000, 2500]), 120);
+          // 1000ms interval = 60 BPM
+          assert.equal(calculateTapBpm([0, 1000, 2000]), 60);
+          // Single tap returns null
+          assert.equal(calculateTapBpm([1000]), null);
+        });
+      });
+
+      runner.describe("4. Bars / Measures Counter & Auto-Advance Logic", () => {
+        runner.it("triggers auto-pick on Beat 1 after configured bars complete (2 bars of 4/4)", () => {
+          let state = { currentBeatInBar: 0, currentBarInCycle: 1 };
+          const config = { beatsPerBar: 4, barsPerCombo: 2, autoAdvance: true };
+
+          const results = [];
+          // Simulate 9 beats (2 full 4/4 bars + beat 1 of bar 3)
+          for (let i = 0; i < 9; i++) {
+            const step = simulateMetronomeStep(state, config);
+            results.push(step);
+            state = step.nextState;
+          }
+
+          // Beats 0..7 belong to Bar 1 and Bar 2 — none should auto-pick
+          for (let i = 0; i < 8; i++) {
+            assert.equal(
+              results[i].shouldAutoPick,
+              false,
+              `Unexpected auto-pick on beat index ${i}`
+            );
+          }
+
+          // Beat 8 (start of Bar 3) wraps to Bar 1 and triggers auto-pick
+          assert.equal(results[8].scheduledBar, 1);
+          assert.equal(results[8].scheduledBeat, 0);
+          assert.equal(results[8].shouldAutoPick, true);
+        });
+
+        runner.it("does NOT trigger auto-pick when autoAdvance is disabled", () => {
+          let state = { currentBeatInBar: 0, currentBarInCycle: 1 };
+          const config = { beatsPerBar: 3, barsPerCombo: 1, autoAdvance: false };
+
+          for (let i = 0; i < 6; i++) {
+            const step = simulateMetronomeStep(state, config);
+            assert.equal(step.shouldAutoPick, false);
+            state = step.nextState;
+          }
+        });
+      });
+
+      runner.describe("5. State Persistence (LocalStorage)", () => {
+        const TEST_KEY = "combo_picker_unit_test_storage";
+
+        runner.it("serializes and restores settings and history cleanly", () => {
+          const sampleState = {
+            currentCombo: "b-7-c",
+            avoidRepeats: true,
+            remainingPool: ["a-1-a", "c-10-b"],
+            history: ["b-7-c", "a-2-a"],
+            bpm: 132,
+            beatsPerBar: 3,
+            accentBeatOne: false,
+            barsPerCombo: 8,
+            autoAdvance: true,
+          };
+
+          localStorage.setItem(TEST_KEY, JSON.stringify(sampleState));
+          const restored = JSON.parse(localStorage.getItem(TEST_KEY));
+          localStorage.removeItem(TEST_KEY);
+
+          assert.deepEqual(restored, sampleState);
+        });
+      });
+
+      /**
+       * Render Results to UI
+       */
+      async function executeAndRender() {
+        const { results, passedCount, failedCount } = await runner.runAll();
+        const total = passedCount + failedCount;
+
+        const banner = document.getElementById("summaryBanner");
+        const badge = document.getElementById("summaryBadge");
+        const title = document.getElementById("summaryTitle");
+        const subtitle = document.getElementById("summarySubtitle");
+        const stats = document.getElementById("summaryStats");
+        const container = document.getElementById("resultsContainer");
+
+        stats.textContent = `${passedCount} / ${total} Passed`;
+
+        if (failedCount === 0) {
+          banner.className =
+            "rounded-2xl p-5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-900 dark:text-emerald-200 flex items-center justify-between";
+          badge.className =
+            "w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-lg";
+          badge.textContent = "✓";
+          title.textContent = "All Unit Tests Passed";
+          subtitle.textContent =
+            "Combinatorics, shuffle deck, metronome timing, and bar counters verified.";
+        } else {
+          banner.className =
+            "rounded-2xl p-5 border border-rose-500/30 bg-rose-500/10 text-rose-900 dark:text-rose-200 flex items-center justify-between";
+          badge.className =
+            "w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center font-bold text-lg";
+          badge.textContent = "!";
+          title.textContent = `${failedCount} Test${failedCount === 1 ? "" : "s"} Failed`;
+          subtitle.textContent = "Review the failing assertion details below.";
+        }
+
+        container.innerHTML = "";
+        for (const suite of results) {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm";
+
+          const header = document.createElement("div");
+          header.className =
+            "px-5 py-3.5 bg-zinc-50 dark:bg-zinc-800/60 border-b border-zinc-200 dark:border-zinc-800 font-semibold text-sm";
+          header.textContent = suite.name;
+          card.appendChild(header);
+
+          const list = document.createElement("div");
+          list.className = "divide-y divide-zinc-100 dark:divide-zinc-800/80";
+
+          for (const test of suite.tests) {
+            const row = document.createElement("div");
+            row.className = "px-5 py-3 flex flex-col gap-1";
+
+            const top = document.createElement("div");
+            top.className = "flex items-center justify-between gap-3";
+
+            const left = document.createElement("div");
+            left.className = "flex items-center gap-2.5 text-sm";
+
+            const statusPill = document.createElement("span");
+            statusPill.className = test.passed
+              ? "px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+              : "px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400";
+            statusPill.textContent = test.passed ? "PASS" : "FAIL";
+
+            const label = document.createElement("span");
+            label.className = "font-medium";
+            label.textContent = test.name;
+
+            left.appendChild(statusPill);
+            left.appendChild(label);
+
+            const time = document.createElement("span");
+            time.className = "font-mono text-xs text-zinc-400";
+            time.textContent = `${test.duration} ms`;
+
+            top.appendChild(left);
+            top.appendChild(time);
+            row.appendChild(top);
+
+            if (!test.passed && test.error) {
+              const errBox = document.createElement("pre");
+              errBox.className =
+                "mt-1.5 p-2.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-400 font-mono text-xs whitespace-pre-wrap";
+              errBox.textContent = test.error;
+              row.appendChild(errBox);
+            }
+
+            list.appendChild(row);
+          }
+
+          card.appendChild(list);
+          container.appendChild(card);
+        }
+      }
+
+      document
+        .getElementById("rerunBtn")
+        .addEventListener("click", executeAndRender);
+
+      executeAndRender();
+    </script>
+  </body>
+</html>
