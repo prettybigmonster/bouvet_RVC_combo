@@ -75,12 +75,9 @@
     </script>
 
     <style>
-      .ios-switch input:checked + .ios-slider .ios-knob {
-        transform: translateX(20px);
-      }
+      /* Custom Spring & Touch Animations */
       body {
-        transform: translateX(20px);
-        /* -webkit-tap-highlight-color: transparent; */
+        -webkit-tap-highlight-color: transparent;
         -webkit-touch-callout: none;
         user-select: none;
         padding-top: env(safe-area-inset-top);
@@ -108,12 +105,31 @@
         animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
+      /* Smooth iOS Toggle Switch */
+      .ios-switch input:checked + .ios-slider {
+        background-color: #34c759;
+      }
+      @media (prefers-color-scheme: dark) {
+        .ios-switch input:checked + .ios-slider {
+          background-color: #30d158;
+        }
+      }
+      .ios-switch input:checked + .ios-slider .ios-knob {
+        transform: translateX(20px);
+      }
+
+      /* Custom iOS Range Slider */
+      input[type="range"].ios-range {
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        cursor: pointer;
+      }
       input[type="range"].ios-range::-webkit-slider-runnable-track {
         height: 6px;
         border-radius: 999px;
         background: rgba(142, 142, 147, 0.25);
       }
-
       input[type="range"].ios-range::-webkit-slider-thumb {
         -webkit-appearance: none;
         appearance: none;
@@ -130,24 +146,71 @@
       input[type="range"].ios-range:active::-webkit-slider-thumb {
         transform: scale(1.12);
       }
-
-      /* Smooth iOS Toggle Switch */
-      .ios-switch input:checked + .ios-slider {
-        background-color: #34c759;
-      }
-      @media (prefers-color-scheme: dark) {
-        .ios-switch input:checked + .ios-slider {
-          background-color: #30d158;
-        }
-      }
-      .ios-switch input:checked + .ios-slider .ios-knob {
-        transform: translateX(20px);
-      }
     </style>
   </head>
   <body
     class="bg-ios-bgLight dark:bg-ios-bgDark text-zinc-900 dark:text-zinc-50 min-h-[100dvh] flex flex-col justify-between items-center transition-colors duration-200"
   >
+    <!-- Update Available Banner (Shown when newer GitHub Pages version is detected) -->
+    <div
+      id="updateBanner"
+      role="alert"
+      class="w-full max-w-2xl px-4 pt-3 hidden"
+    >
+      <div
+        class="bg-ios-blue dark:bg-ios-blueDark text-white rounded-2xl px-4 py-3 shadow-md flex items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+          <svg
+            class="w-5 h-5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+            />
+          </svg>
+          <span
+            >New update available (<span id="remoteVersionLabel">v1.2.1</span
+            >)</span
+          >
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="reloadAppBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl bg-white text-ios-blue font-bold text-xs shadow-sm active:scale-95 transition cursor-pointer"
+          >
+            Update Now
+          </button>
+          <button
+            id="dismissUpdateBtn"
+            type="button"
+            aria-label="Dismiss update notification"
+            class="p-1 text-white/80 hover:text-white transition cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Toast Notification Banner -->
     <div
       id="toast"
@@ -183,11 +246,9 @@
         <h1
           class="text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
         >
-          Combination Picker
+          Combination Picker <span id="appVersionDisplay"></>
         </h1>
-        <p class="text-xs text-zinc-500 dark:text-zinc-400">
-          90 Ordered Combinations (a–c • 1–10 • a–c)
-        </p>
+        <p class="text-xs text-zinc-500 dark:text-zinc-400">90 Combinations</p>
       </div>
       <button
         id="copyCurrentBtn"
@@ -699,9 +760,12 @@
     <script>
       /**
        * Combination Picker + Precision Web Audio Metronome & Bars Counter
-       * Generates all 90 ordered combinations: [af, bf, cf] x [1..10] x [ab, bb, cb]
+       * Generates all 90 ordered combinations: [a, b, c] x [1..10] x [a, b, c]
        */
       function initApp() {
+        // App Version (Bump this string whenever you push updates to GitHub!)
+        const APP_VERSION = "1.2.1";
+
         // 1. Generate the exact 90 combinations in positional order
         const FIRST_SET = ["a", "b", "c"];
         const MIDDLE_SET = Array.from({ length: 10 }, (_, i) => i + 1);
@@ -766,6 +830,14 @@
         const toastEl = document.getElementById("toast");
         const toastTextEl = document.getElementById("toastText");
         const clipboardFallback = document.getElementById("clipboardFallback");
+
+        // Update Notification DOM Elements
+        const updateBanner = document.getElementById("updateBanner");
+        const remoteVersionLabel =
+          document.getElementById("remoteVersionLabel");
+        const reloadAppBtn = document.getElementById("reloadAppBtn");
+        const dismissUpdateBtn = document.getElementById("dismissUpdateBtn");
+        const appVersionDisplay = document.getElementById("appVersionDisplay");
 
         // Metronome DOM Elements
         const metroToggleBtn = document.getElementById("metroToggleBtn");
@@ -901,13 +973,34 @@
 
         // 7. Web Audio API Precision Metronome Engine
         function ensureAudioContext() {
-          if (!audioCtx) {
-            const AudioContextClass =
-              window.AudioContext || window.webkitAudioContext;
+          const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+          // If context doesn't exist or was closed/broken after deep sleep, recreate it
+          if (!audioCtx || audioCtx.state === "closed") {
             audioCtx = new AudioContextClass();
           }
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
+
+          // iOS Safari uses both "suspended" and "interrupted" states after lock/sleep
+          if (
+            audioCtx.state === "suspended" ||
+            audioCtx.state === "interrupted"
+          ) {
+            audioCtx.resume().catch(() => {
+              // Fallback: recreate fresh context if resume fails after long iOS sleep
+              audioCtx = new AudioContextClass();
+            });
+          }
+
+          // Play a tiny silent 1-sample buffer to force iOS hardware audio unlock
+          try {
+            const buffer = audioCtx.createBuffer(1, 1, 22050);
+            const source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioCtx.destination);
+            source.start(0);
+          } catch (e) {
+            // Ignore if already unlocked
           }
         }
 
@@ -917,21 +1010,26 @@
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
 
-          // Crisp percussive woodblock/sine click frequencies
-          let freq = 820; // regular beat
+          // Distinct frequencies: Beat 1 (high accent), Final beat cue (medium-high), Regular beat (woodblock click)
           if (isBeatOne && state.accentBeatOne) {
-            freq = 1320; // accented downbeat
-          } else if (isFinalBeatBeforeSwitch && state.autoAdvance) {
-            freq = 990; // subtle cue on final beat before combo switch
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(1320, time);
+            osc.frequency.exponentialRampToValueAtTime(660, time + 0.045);
+          } else if (isFinalBeatBeforeSwitch) {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(1046.5, time);
+            osc.frequency.exponentialRampToValueAtTime(523.25, time + 0.04);
+          } else {
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(880, time);
+            osc.frequency.exponentialRampToValueAtTime(440, time + 0.04);
           }
 
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(freq, time);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.55, time + 0.045);
-
-          const peakGain = isBeatOne && state.accentBeatOne ? 0.55 : 0.32;
           gain.gain.setValueAtTime(0.001, time);
-          gain.gain.linearRampToValueAtTime(peakGain, time + 0.004);
+          gain.gain.linearRampToValueAtTime(
+            isBeatOne && state.accentBeatOne ? 0.55 : 0.35,
+            time + 0.003,
+          );
           gain.gain.exponentialRampToValueAtTime(0.001, time + 0.055);
 
           osc.connect(gain);
@@ -943,13 +1041,14 @@
 
         function scheduleBeat(beatIndex, barNumber, time, shouldAutoPickNow) {
           const isBeatOne = beatIndex === 0;
-          const isFinalBeat =
+          const isFinalBeatBeforeSwitch =
+            state.autoAdvance &&
             barNumber === state.barsPerCombo &&
             beatIndex === state.beatsPerBar - 1;
 
-          playClickSound(time, isBeatOne, isFinalBeat);
+          playClickSound(time, isBeatOne, isFinalBeatBeforeSwitch);
 
-          // Schedule synchronized visual UI update
+          // Synchronize visual UI updates tightly with audio timestamp
           const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
           setTimeout(() => {
             if (!isPlaying) return;
@@ -961,6 +1060,15 @@
         }
 
         function scheduler() {
+          if (!audioCtx || audioCtx.state !== "running") {
+            return;
+          }
+
+          // Prevent spiral of death if iOS throttled timers while sleeping
+          if (nextNoteTime < audioCtx.currentTime - 0.5) {
+            nextNoteTime = audioCtx.currentTime + 0.05;
+          }
+
           while (nextNoteTime < audioCtx.currentTime + SCHEDULE_AHEAD_TIME) {
             let shouldAutoPickNow = false;
 
@@ -1425,10 +1533,105 @@
         });
 
         // Initialize App
+        if (appVersionDisplay) {
+          appVersionDisplay.textContent = APP_VERSION;
+        }
         loadState();
         renderBeatDots();
         renderMetronomeControls();
         renderUI(false);
+
+        // Automatic Update Checker for iOS Home Screen Web Apps
+        async function checkForUpdates() {
+          // Only check when online and hosted over HTTP/HTTPS
+          if (
+            !navigator.onLine ||
+            !window.location.protocol.startsWith("http")
+          ) {
+            return;
+          }
+
+          try {
+            // Bypass iOS Safari cache using a timestamp query parameter and no-store cache mode
+            const cacheBusterUrl = `${window.location.pathname}?_vcheck=${Date.now()}`;
+            const response = await fetch(cacheBusterUrl, {
+              cache: "no-store",
+              headers: { "Cache-Control": "no-cache" },
+            });
+            if (!response.ok) return;
+
+            const htmlText = await response.text();
+            const match = htmlText.match(
+              /const\s+APP_VERSION\s*=\s*["']([^"']+)["']/,
+            );
+            if (match && match[1] && match[1] !== APP_VERSION) {
+              if (remoteVersionLabel) {
+                remoteVersionLabel.textContent = `v${match[1]}`;
+              }
+              if (updateBanner) {
+                updateBanner.classList.remove("hidden");
+              }
+            }
+          } catch (err) {
+            // Silently ignore network errors when offline
+          }
+        }
+
+        if (reloadAppBtn) {
+          reloadAppBtn.addEventListener("click", () => {
+            // Force a fresh reload bypassing Safari's standalone PWA cache
+            const baseUrl = window.location.href.split("?")[0];
+            window.location.replace(`${baseUrl}?updated=${Date.now()}`);
+          });
+        }
+
+        if (dismissUpdateBtn) {
+          dismissUpdateBtn.addEventListener("click", () => {
+            if (updateBanner) {
+              updateBanner.classList.add("hidden");
+            }
+          });
+        }
+
+        // Check for updates on launch and whenever the user wakes the app
+        checkForUpdates();
+
+        // Handle iOS App Sleep / Background Wake-Up
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            // Pause metronome cleanly when phone locks or app goes to background
+            if (isPlaying) {
+              stopMetronome();
+            }
+          } else {
+            // Check if a newer version was pushed while the app was sleeping
+            checkForUpdates();
+
+            // Attempt to wake up AudioContext when returning to the app
+            if (
+              audioCtx &&
+              (audioCtx.state === "suspended" ||
+                audioCtx.state === "interrupted")
+            ) {
+              audioCtx.resume().catch(() => {});
+            }
+          }
+        });
+
+        // Global first-touch unlock for iOS WebKit after waking from sleep
+        document.addEventListener(
+          "touchstart",
+          () => {
+            if (
+              audioCtx &&
+              (audioCtx.state === "suspended" ||
+                audioCtx.state === "interrupted")
+            ) {
+              audioCtx.resume().catch(() => {});
+            }
+          },
+          { passive: true },
+        );
       }
 
       if (document.readyState === "loading") {
