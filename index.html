@@ -137,9 +137,7 @@
         width: 22px;
         border-radius: 50%;
         background: #ffffff;
-        box-shadow:
-          0 2px 6px rgba(0, 0, 0, 0.25),
-          0 0 1px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.15);
         margin-top: -8px;
         transition: transform 0.1s ease;
       }
@@ -174,10 +172,7 @@
               d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
             />
           </svg>
-          <span
-            >New update available (<span id="remoteVersionLabel">v1.2.1</span
-            >)</span
-          >
+          <span>New update available (<span id="remoteVersionLabel"></span>)</span>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button
@@ -193,18 +188,8 @@
             aria-label="Dismiss update notification"
             class="p-1 text-white/80 hover:text-white transition cursor-pointer"
           >
-            <svg
-              class="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -323,23 +308,12 @@
           id="liveMeasureBanner"
           class="mt-4 pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80 w-full max-w-sm flex flex-col items-center gap-2 hidden"
         >
-          <div
-            class="flex items-center justify-between w-full px-2 text-xs font-semibold"
-          >
-            <span
-              id="liveBarLabel"
-              class="font-mono text-ios-blue dark:text-ios-blueDark"
-              >Bar 1 of 4</span
-            >
-            <span id="liveNextHint" class="text-zinc-400 dark:text-zinc-500"
-              >Auto-next on Bar 5</span
-            >
+          <div class="flex items-center justify-between w-full px-2 text-xs font-semibold">
+            <span id="liveBarLabel" class="font-mono text-ios-blue dark:text-ios-blueDark">Bar 1 of 4</span>
+            <span id="liveNextHint" class="text-zinc-400 dark:text-zinc-500">Auto-next on Bar 5</span>
           </div>
           <!-- Bar Progress Dots -->
-          <div
-            id="barDotsContainer"
-            class="flex items-center justify-center gap-1.5 flex-wrap"
-          >
+          <div id="barDotsContainer" class="flex items-center justify-center gap-1.5 flex-wrap">
             <!-- Bar pills dynamically injected -->
           </div>
         </div>
@@ -405,11 +379,7 @@
               Metronome &amp; Bars
             </span>
             <!-- Beat LEDs -->
-            <div
-              id="beatDotsContainer"
-              class="flex items-center gap-2 mt-1.5"
-              aria-label="Beat indicators"
-            >
+            <div id="beatDotsContainer" class="flex items-center gap-2 mt-1.5" aria-label="Beat indicators">
               <!-- Beat LEDs dynamically generated based on time signature -->
             </div>
           </div>
@@ -430,18 +400,10 @@
               type="button"
               class="px-4 py-2.5 rounded-xl bg-emerald-500 dark:bg-emerald-500 hover:brightness-105 text-white font-semibold text-sm shadow-sm active:scale-95 transition flex items-center gap-1.5 cursor-pointer"
             >
-              <svg
-                id="metroPlayIcon"
-                class="w-4 h-4 fill-current"
-                viewBox="0 0 24 24"
-              >
+              <svg id="metroPlayIcon" class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
-              <svg
-                id="metroStopIcon"
-                class="w-4 h-4 fill-current hidden"
-                viewBox="0 0 24 24"
-              >
+              <svg id="metroStopIcon" class="w-4 h-4 fill-current hidden" viewBox="0 0 24 24">
                 <rect x="6" y="6" width="12" height="12" rx="2" />
               </svg>
               <span id="metroToggleText">Start</span>
@@ -450,20 +412,11 @@
         </div>
 
         <!-- BPM Stepper & Slider Row -->
-        <div
-          class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-2.5"
-        >
+        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <div class="flex items-baseline gap-1.5">
-              <span
-                id="bpmDisplay"
-                class="font-mono text-2xl font-extrabold text-zinc-900 dark:text-white"
-                >100</span
-              >
-              <span
-                class="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500"
-                >BPM</span
-              >
+              <span id="bpmDisplay" class="font-mono text-2xl font-extrabold text-zinc-900 dark:text-white">100</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">BPM</span>
             </div>
 
             <!-- Fine & Coarse Stepper Buttons -->
@@ -511,14 +464,9 @@
         </div>
 
         <!-- Time Signature & Accent Row -->
-        <div
-          class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3"
-        >
+        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2">
-            <label
-              for="timeSigSelect"
-              class="text-xs font-semibold text-zinc-600 dark:text-zinc-300"
-            >
+            <label for="timeSigSelect" class="text-xs font-semibold text-zinc-600 dark:text-zinc-300">
               Time Sig:
             </label>
             <select
@@ -535,9 +483,7 @@
           </div>
 
           <label class="flex items-center gap-2 cursor-pointer">
-            <span class="text-xs font-medium text-zinc-600 dark:text-zinc-300"
-              >Accent Beat 1</span
-            >
+            <span class="text-xs font-medium text-zinc-600 dark:text-zinc-300">Accent Beat 1</span>
             <input
               type="checkbox"
               id="accentBeatOneToggle"
@@ -548,14 +494,10 @@
         </div>
 
         <!-- Bars / Measures Configuration & Auto-Advance -->
-        <div
-          class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-3"
-        >
+        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <div>
-              <span
-                class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block"
-              >
+              <span class="text-xs font-semibold text-zinc-800 dark:text-zinc-200 block">
                 Bars per Combination
               </span>
               <span class="text-[11px] text-zinc-400 dark:text-zinc-500">
@@ -592,44 +534,12 @@
 
           <!-- Quick Bar Presets -->
           <div class="flex items-center gap-1.5">
-            <span class="text-[11px] text-zinc-400 dark:text-zinc-500 mr-1"
-              >Presets:</span
-            >
-            <button
-              type="button"
-              data-bars-preset="1"
-              class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition"
-            >
-              1
-            </button>
-            <button
-              type="button"
-              data-bars-preset="2"
-              class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition"
-            >
-              2
-            </button>
-            <button
-              type="button"
-              data-bars-preset="4"
-              class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition"
-            >
-              4
-            </button>
-            <button
-              type="button"
-              data-bars-preset="8"
-              class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition"
-            >
-              8
-            </button>
-            <button
-              type="button"
-              data-bars-preset="16"
-              class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition"
-            >
-              16
-            </button>
+            <span class="text-[11px] text-zinc-400 dark:text-zinc-500 mr-1">Presets:</span>
+            <button type="button" data-bars-preset="1" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">1</button>
+            <button type="button" data-bars-preset="2" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">2</button>
+            <button type="button" data-bars-preset="4" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">4</button>
+            <button type="button" data-bars-preset="8" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">8</button>
+            <button type="button" data-bars-preset="16" class="bars-preset-btn flex-1 py-1 rounded-lg text-xs font-mono font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 active:scale-95 transition">16</button>
           </div>
 
           <!-- Auto-Pick Toggle -->
@@ -643,12 +553,7 @@
             <label
               class="ios-switch relative inline-flex items-center cursor-pointer shrink-0"
             >
-              <input
-                type="checkbox"
-                id="autoAdvanceToggle"
-                checked
-                class="sr-only"
-              />
+              <input type="checkbox" id="autoAdvanceToggle" checked class="sr-only" />
               <div
                 class="ios-slider w-12 h-7 bg-zinc-300 dark:bg-zinc-700 rounded-full transition-colors duration-200 p-0.5"
               >
@@ -744,9 +649,12 @@
     </main>
 
     <!-- Subtle Footer -->
-    <footer class="w-full max-w-2xl px-6 py-4 text-center">
+    <footer class="w-full max-w-2xl px-6 py-4 text-center flex flex-col items-center gap-1">
       <p class="text-[11px] text-zinc-400 dark:text-zinc-600">
         Runs 100% offline • Tap Share → Add to Home Screen on iPad/iOS
+      </p>
+      <p class="text-[10px] font-mono text-zinc-400/80 dark:text-zinc-600">
+        Version <span id="appVersionDisplay">1.2.3</span>
       </p>
     </footer>
 
@@ -757,6 +665,9 @@
       readonly
     ></textarea>
 
+    <!-- Hidden HTML5 silent audio element to force iOS AVAudioSession wake-up after auto-lock -->
+    <audio id="iosAudioUnlocker" playsinline preload="auto" class="hidden"></audio>
+
     <script>
       /**
        * Combination Picker + Precision Web Audio Metronome & Bars Counter
@@ -764,7 +675,7 @@
        */
       function initApp() {
         // App Version (Bump this string whenever you push updates to GitHub!)
-        const APP_VERSION = "1.2.1";
+        const APP_VERSION = "1.2.3";
 
         // 1. Generate the exact 90 combinations in positional order
         const FIRST_SET = ["a", "b", "c"];
@@ -830,11 +741,18 @@
         const toastEl = document.getElementById("toast");
         const toastTextEl = document.getElementById("toastText");
         const clipboardFallback = document.getElementById("clipboardFallback");
+        const iosAudioUnlocker = document.getElementById("iosAudioUnlocker");
+
+        // Tiny valid silent WAV data URI to force iOS AVAudioSession hardware wake-up
+        const SILENT_WAV_URI =
+          "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        if (iosAudioUnlocker) {
+          iosAudioUnlocker.src = SILENT_WAV_URI;
+        }
 
         // Update Notification DOM Elements
         const updateBanner = document.getElementById("updateBanner");
-        const remoteVersionLabel =
-          document.getElementById("remoteVersionLabel");
+        const remoteVersionLabel = document.getElementById("remoteVersionLabel");
         const reloadAppBtn = document.getElementById("reloadAppBtn");
         const dismissUpdateBtn = document.getElementById("dismissUpdateBtn");
         const appVersionDisplay = document.getElementById("appVersionDisplay");
@@ -849,18 +767,14 @@
         const bpmSlider = document.getElementById("bpmSlider");
         const bpmStepBtns = document.querySelectorAll(".bpm-step-btn");
         const timeSigSelect = document.getElementById("timeSigSelect");
-        const accentBeatOneToggle = document.getElementById(
-          "accentBeatOneToggle",
-        );
+        const accentBeatOneToggle = document.getElementById("accentBeatOneToggle");
         const beatDotsContainer = document.getElementById("beatDotsContainer");
         const barsMinusBtn = document.getElementById("barsMinusBtn");
         const barsPlusBtn = document.getElementById("barsPlusBtn");
         const barsCountDisplay = document.getElementById("barsCountDisplay");
         const barsPresetBtns = document.querySelectorAll(".bars-preset-btn");
         const autoAdvanceToggle = document.getElementById("autoAdvanceToggle");
-        const autoAdvanceBarsText = document.getElementById(
-          "autoAdvanceBarsText",
-        );
+        const autoAdvanceBarsText = document.getElementById("autoAdvanceBarsText");
         const liveMeasureBanner = document.getElementById("liveMeasureBanner");
         const liveBarLabel = document.getElementById("liveBarLabel");
         const liveNextHint = document.getElementById("liveNextHint");
@@ -972,36 +886,63 @@
         }
 
         // 7. Web Audio API Precision Metronome Engine
-        function ensureAudioContext() {
+        function destroyAudioContext() {
+          if (audioCtx) {
+            try {
+              audioCtx.close();
+            } catch (e) {}
+            audioCtx = null;
+          }
+        }
+
+        function unlockIosAudioHardware() {
+          // 1. Trigger HTML5 <audio> playback to wake iOS AVAudioSession out of lock/sleep
+          if (iosAudioUnlocker) {
+            try {
+              iosAudioUnlocker.currentTime = 0;
+              const playPromise = iosAudioUnlocker.play();
+              if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => {});
+              }
+            } catch (e) {}
+          }
+
+          // 2. Play a 1-sample Web Audio buffer to unlock WebKit's audio graph
+          if (audioCtx) {
+            try {
+              const buffer = audioCtx.createBuffer(1, 1, 22050);
+              const source = audioCtx.createBufferSource();
+              source.buffer = buffer;
+              source.connect(audioCtx.destination);
+              source.start(0);
+            } catch (e) {}
+          }
+        }
+
+        function ensureAudioContext(forceFresh = false) {
           const AudioContextClass =
             window.AudioContext || window.webkitAudioContext;
 
-          // If context doesn't exist or was closed/broken after deep sleep, recreate it
-          if (!audioCtx || audioCtx.state === "closed") {
+          // After iOS auto-lock, WebKit often leaves AudioContext in a zombie state
+          // where currentTime freezes even if state says "running" or "interrupted".
+          if (
+            forceFresh ||
+            !audioCtx ||
+            audioCtx.state === "closed" ||
+            audioCtx.state === "interrupted"
+          ) {
+            destroyAudioContext();
             audioCtx = new AudioContextClass();
           }
 
-          // iOS Safari uses both "suspended" and "interrupted" states after lock/sleep
-          if (
-            audioCtx.state === "suspended" ||
-            audioCtx.state === "interrupted"
-          ) {
+          if (audioCtx.state === "suspended") {
             audioCtx.resume().catch(() => {
-              // Fallback: recreate fresh context if resume fails after long iOS sleep
+              destroyAudioContext();
               audioCtx = new AudioContextClass();
             });
           }
 
-          // Play a tiny silent 1-sample buffer to force iOS hardware audio unlock
-          try {
-            const buffer = audioCtx.createBuffer(1, 1, 22050);
-            const source = audioCtx.createBufferSource();
-            source.buffer = buffer;
-            source.connect(audioCtx.destination);
-            source.start(0);
-          } catch (e) {
-            // Ignore if already unlocked
-          }
+          unlockIosAudioHardware();
         }
 
         function playClickSound(time, isBeatOne, isFinalBeatBeforeSwitch) {
@@ -1073,10 +1014,7 @@
             let shouldAutoPickNow = false;
 
             // Check if we wrapped around to beat 0 of a new bar
-            if (
-              currentBeatInBar === 0 &&
-              currentBarInCycle > state.barsPerCombo
-            ) {
+            if (currentBeatInBar === 0 && currentBarInCycle > state.barsPerCombo) {
               currentBarInCycle = 1;
               if (state.autoAdvance) {
                 shouldAutoPickNow = true;
@@ -1103,7 +1041,12 @@
         }
 
         function startMetronome() {
-          ensureAudioContext();
+          // Check if AudioContext clock is frozen (classic iOS post-sleep symptom)
+          const isClockFrozen =
+            audioCtx &&
+            (audioCtx.state !== "running" || audioCtx.currentTime === 0);
+
+          ensureAudioContext(isClockFrozen);
 
           // If no combo is currently displayed, pick the first one immediately on start
           if (!state.currentCombo) {
@@ -1114,6 +1057,19 @@
           currentBeatInBar = 0;
           currentBarInCycle = 1;
           nextNoteTime = audioCtx.currentTime + 0.05;
+
+          // Double-check after 120ms: if iOS still froze currentTime, rebuild fresh context immediately
+          const checkTimeBefore = audioCtx.currentTime;
+          setTimeout(() => {
+            if (!isPlaying || !audioCtx) return;
+            if (
+              audioCtx.state !== "running" ||
+              audioCtx.currentTime === checkTimeBefore
+            ) {
+              ensureAudioContext(true);
+              nextNoteTime = audioCtx.currentTime + 0.05;
+            }
+          }, 120);
 
           lookaheadTimer = setInterval(scheduler, LOOKAHEAD_MS);
           renderMetronomeControls();
@@ -1437,12 +1393,9 @@
           });
         }
 
-        if (noRepeatToggle)
-          noRepeatToggle.addEventListener("change", handleToggleChange);
-        if (resetDeckBtn)
-          resetDeckBtn.addEventListener("click", handleResetDeck);
-        if (clearHistoryBtn)
-          clearHistoryBtn.addEventListener("click", handleClearHistory);
+        if (noRepeatToggle) noRepeatToggle.addEventListener("change", handleToggleChange);
+        if (resetDeckBtn) resetDeckBtn.addEventListener("click", handleResetDeck);
+        if (clearHistoryBtn) clearHistoryBtn.addEventListener("click", handleClearHistory);
 
         if (copyAllHistoryBtn) {
           copyAllHistoryBtn.addEventListener("click", () => {
@@ -1456,8 +1409,7 @@
         }
 
         // Metronome & Bars Event Listeners
-        if (metroToggleBtn)
-          metroToggleBtn.addEventListener("click", toggleMetronome);
+        if (metroToggleBtn) metroToggleBtn.addEventListener("click", toggleMetronome);
         if (tapTempoBtn) tapTempoBtn.addEventListener("click", handleTapTempo);
 
         if (bpmSlider) {
@@ -1517,9 +1469,7 @@
 
         // Keyboard Shortcuts (Space = Pick, M = Metronome)
         document.addEventListener("keydown", (e) => {
-          const tag = document.activeElement
-            ? document.activeElement.tagName
-            : "";
+          const tag = document.activeElement ? document.activeElement.tagName : "";
           if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
             return;
           }
@@ -1544,10 +1494,7 @@
         // Automatic Update Checker for iOS Home Screen Web Apps
         async function checkForUpdates() {
           // Only check when online and hosted over HTTP/HTTPS
-          if (
-            !navigator.onLine ||
-            !window.location.protocol.startsWith("http")
-          ) {
+          if (!navigator.onLine || !window.location.protocol.startsWith("http")) {
             return;
           }
 
@@ -1561,9 +1508,7 @@
             if (!response.ok) return;
 
             const htmlText = await response.text();
-            const match = htmlText.match(
-              /const\s+APP_VERSION\s*=\s*["']([^"']+)["']/,
-            );
+            const match = htmlText.match(/const\s+APP_VERSION\s*=\s*["']([^"']+)["']/);
             if (match && match[1] && match[1] !== APP_VERSION) {
               if (remoteVersionLabel) {
                 remoteVersionLabel.textContent = `v${match[1]}`;
@@ -1599,35 +1544,33 @@
         // Handle iOS App Sleep / Background Wake-Up
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) {
-            // Pause metronome cleanly when phone locks or app goes to background
+            // Pause metronome AND tear down zombie AudioContext when iPhone auto-locks
             if (isPlaying) {
               stopMetronome();
             }
+            destroyAudioContext();
           } else {
             // Check if a newer version was pushed while the app was sleeping
             checkForUpdates();
-
-            // Attempt to wake up AudioContext when returning to the app
-            if (
-              audioCtx &&
-              (audioCtx.state === "suspended" ||
-                audioCtx.state === "interrupted")
-            ) {
-              audioCtx.resume().catch(() => {});
-            }
           }
+        });
+
+        // Also tear down on pagehide (iOS Safari PWA suspend event)
+        window.addEventListener("pagehide", () => {
+          if (isPlaying) {
+            stopMetronome();
+          }
+          destroyAudioContext();
         });
 
         // Global first-touch unlock for iOS WebKit after waking from sleep
         document.addEventListener(
           "touchstart",
           () => {
-            if (
-              audioCtx &&
-              (audioCtx.state === "suspended" ||
-                audioCtx.state === "interrupted")
-            ) {
-              audioCtx.resume().catch(() => {});
+            if (!audioCtx || audioCtx.state !== "running") {
+              ensureAudioContext(false);
+            } else {
+              unlockIosAudioHardware();
             }
           },
           { passive: true },
